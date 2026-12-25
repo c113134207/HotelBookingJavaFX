@@ -1,0 +1,117 @@
+/* === 整體背景 === */
+.root-pane {
+    -fx-background-color: #f4f3ef;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* === 房型卡片（含滑鼠懸停浮起特效） === */
+.room-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #dcdad3;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+
+.room-card:hover {
+    -fx-background-color: #fdfcf9;
+    -fx-border-color: #2c7be5;
+    -fx-effect: dropshadow(gaussian, rgba(44,123,229,0.22), 16, 0, 0, 6);
+    -fx-translate-y: -3; /* 滑鼠移上去微微往上浮起 */
+}
+
+.room-card:pressed {
+    -fx-translate-y: 0; /* 按下去時貼回原位 */
+}
+
+.room-img-box {
+    -fx-background-color: #e6e4de;
+    -fx-background-radius: 6;
+}
+
+.room-style-tag {
+    -fx-font-size: 11px;
+    -fx-text-fill: #5a6a78;
+    -fx-background-color: #eef1f5;
+    -fx-padding: 3 8;
+    -fx-background-radius: 4;
+}
+
+.room-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.room-price {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c0392b;
+}
+
+.btn-view-more {
+    -fx-background-color: #e8f4fd;
+    -fx-text-fill: #2c7be5;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-view-more:hover {
+    -fx-background-color: #2c7be5;
+    -fx-text-fill: white;
+}
+
+/* === 總金額 === */
+.total-label {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b83b3b;
+}
+
+/* === 按鈕群組（含 hover / pressed 變色） === */
+.btn-primary {
+    -fx-background-color: #2c7be5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #1a68d1; }
+
+.btn-danger {
+    -fx-background-color: #e63757;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-danger:hover { -fx-background-color: #c92643; }
+
+.btn-checkout {
+    -fx-background-color: #2d7a47;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-checkout:hover { -fx-background-color: #236138; }
+
+.btn-clear {
+    -fx-background-color: #5c6b73;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-clear:hover { -fx-background-color: #465259; }
