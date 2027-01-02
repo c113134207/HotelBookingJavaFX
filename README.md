@@ -55,4 +55,32 @@
 2. 確認 `pom.xml` 裡的 `mainClass` 設定為：
    ```xml
    <mainClass>mis.hotelbooking.AppHotelBooking</mainClass>
-  
+   ```
+3. 按上方工具列的綠色執行鈕（**Run Project**）。
+   > 注意：不要對程式檔按右鍵選 Run File，JavaFX 程式必須透過 `pom.xml` 裡的 `javafx-maven-plugin` 執行。
+
+### 用 Maven 指令
+
+也可以在專案資料夾的終端機直接輸入指令執行：
+
+```bash
+mvn clean javafx:run
+```
+
+## 專案結構
+
+```text
+HotelBookingJavaFX/
+├── pom.xml                        Maven 設定（JavaFX 套件、mainClass）
+├── README.md                      專案說明文件
+└── src/main/
+    ├── java/
+    │   └── mis/hotelbooking/      所有 Java 程式（AppHotelBooking、Room、BookingItem）
+    └── resources/
+        ├── css/                   樣式檔（style.css）
+        └── images/                房型實景圖片
+```
+
+## 作者
+
+應日三乙 鄭安庭
