@@ -1,8 +1,10 @@
+# Aurelia Boutique Hotel 精品飯店線上訂房系統
+
 這是一個以 JavaFX 手寫介面開發的視窗訂房應用程式。提供 6 種精品房型瀏覽、多角度實景預覽、即時訂房明細計算（含入住日期、晚數、自助早餐加購與會員 9 折優惠），並內建模擬信用卡結帳與完整的輸入格式錯誤檢查。
 
 ## 操作影片
 
-- [https://youtu.be/EPeDEof1r3I](貼上你的_YouTube_不公開連結_或_Google雲端連結)
+- [點此觀看 1～2 分鐘操作影片](https://youtu.be/EPeDEof1r3I)
 
 ## 執行畫面
 
@@ -10,10 +12,7 @@
 
 | 主畫面：精選房型瀏覽與訂房清單 | 輸入錯誤時的提醒畫面 |
 | :---: | :---: |
-| ![<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/16544e8f-f941-4122-8836-faef449e11d7" />
-
-](screenshots/main.png) | ![<img width="1126" height="988" alt="image" src="https://github.com/user-attachments/assets/8e9a9bdd-d83f-4024-91bc-4a0afc14fd54" />
-](screenshots/error.png) |
+| <img width="2420" height="1564" alt="主畫面" src="https://github.com/user-attachments/assets/16544e8f-f941-4122-8836-faef449e11d7" /> | <img width="1126" height="988" alt="輸入錯誤時的提醒" src="https://github.com/user-attachments/assets/8e9a9bdd-d83f-4024-91bc-4a0afc14fd54" /> |
 
 ## 功能特色
 
@@ -55,4 +54,5 @@
 1. 用 NetBeans 開啟這個資料夾（**File → Open Project**）。
 2. 確認 `pom.xml` 裡的 `mainClass` 設定為：
    ```xml
-   <mainClass>mis.hotelbooking.AppHotelBooking</mainClass><img width="591" height="508" alt="截圖 2027-01-02 晚上9 55 39" src="https://github.com/user-attachments/assets/981879a3-a131-4145-8e99-02a2e9047fa7" />
+   <mainClass>mis.hotelbooking.AppHotelBooking</mainClass>
+  
