@@ -1,4 +1,4 @@
-<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/933f030c-44e2-45d3-bcf7-075cb85152ae" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/07f12678-35ef-418e-ad8c-97064efed59f" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/1fc85543-f3f1-438c-9f62-7ee0d31d05d6" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/cfcd505b-96ef-4283-a2ae-31a02b76a769" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/e40ae07c-e9fe-4229-a0a1-aafa154c902f" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/f75b23f4-df54-4cc1-a4fd-7c0773f5451f" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/6de1abec-fab4-4412-97e0-08e1d10a49ee" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/f2d622f7-9434-4224-9244-100101c05289" /><img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/96152c1a-ff3b-408f-8fd4-f555e44da2be" /># Aurelia Boutique Hotel 精品飯店線上訂房系統
+<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/a6d2179f-25df-4b5c-a50e-12a195868277" />
 
 這是一個以 JavaFX 手寫介面開發的視窗訂房應用程式。提供 6 種精品房型瀏覽、多角度實景預覽、即時訂房明細計算（含入住日期、晚數、自助早餐加購與會員 9 折優惠），並內建模擬信用卡結帳與完整的輸入格式錯誤檢查。
 
@@ -12,7 +12,8 @@
 
 | 主畫面：精選房型瀏覽與訂房清單 | 輸入錯誤時的提醒畫面 |
 | :---: | :---: |
-| ![](screenshots/main.png) | ![輸入錯誤時的提醒](screenshots/error.png) |
+| ![<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/16544e8f-f941-4122-8836-faef449e11d7" />
+](screenshots/main.png) | ![](screenshots/error.png) |
 
 ## 功能特色
 
