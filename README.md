@@ -1,5 +1,3 @@
-<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/a6d2179f-25df-4b5c-a50e-12a195868277" />
-
 這是一個以 JavaFX 手寫介面開發的視窗訂房應用程式。提供 6 種精品房型瀏覽、多角度實景預覽、即時訂房明細計算（含入住日期、晚數、自助早餐加購與會員 9 折優惠），並內建模擬信用卡結帳與完整的輸入格式錯誤檢查。
 
 ## 操作影片
@@ -13,7 +11,9 @@
 | 主畫面：精選房型瀏覽與訂房清單 | 輸入錯誤時的提醒畫面 |
 | :---: | :---: |
 | ![<img width="2420" height="1564" alt="image" src="https://github.com/user-attachments/assets/16544e8f-f941-4122-8836-faef449e11d7" />
-](screenshots/main.png) | ![](screenshots/error.png) |
+
+](screenshots/main.png) | ![<img width="1126" height="988" alt="image" src="https://github.com/user-attachments/assets/8e9a9bdd-d83f-4024-91bc-4a0afc14fd54" />
+](screenshots/error.png) |
 
 ## 功能特色
 
