@@ -3,7 +3,6 @@ package mis.hotelbooking;
 import java.time.LocalDate;
 import java.util.UUID;
 import javafx.application.Application;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -36,7 +35,6 @@ import javafx.stage.Stage;
 
 public class AppHotelBooking extends Application {
 
-    // 6 種房型（4 間原本房型 + 森林滑梯親子房 + 總統套房）
     private final Room[] rooms = {
         new Room("日式榻榻米和風房", "日式禪風 #和室榻榻米 #露天溫泉", 2800,
                 "採用天然琉球疊榻榻米、日式障子門，附設半露天檜木溫泉湯屋與專屬庭園造景。",
@@ -75,7 +73,6 @@ public class AppHotelBooking extends Application {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("root-pane");
 
-        // === 頂部標題列 ===
         Label title = new Label("AURELIA BOUTIQUE HOTEL");
         title.getStyleClass().add("app-title");
         Label subtitle = new Label("精品飯店線上訂房系統");
@@ -85,7 +82,6 @@ public class AppHotelBooking extends Application {
         header.setPadding(new Insets(18, 24, 18, 24));
         root.setTop(header);
 
-        // === 左側：房型卡片網格（2 欄 + 可捲動） ===
         Label sectionTitle = new Label("精選房型 (" + rooms.length + " 間)");
         sectionTitle.getStyleClass().add("section-title");
 
@@ -110,13 +106,11 @@ public class AppHotelBooking extends Application {
         HBox.setHgrow(leftSection, Priority.ALWAYS);
         root.setCenter(leftSection);
 
-        // === 右側：訂房明細與結帳面板 ===
         VBox rightPanel = createCartPanel(primaryStage);
         rightPanel.setPrefWidth(360);
         rightPanel.setMinWidth(320);
         root.setRight(rightPanel);
 
-        // === 最外層 ScrollPane：當整個視窗縮小或拉矮時自動顯示滾輪 ===
         ScrollPane mainScroll = new ScrollPane(root);
         mainScroll.setFitToWidth(true);
         mainScroll.setFitToHeight(true);
@@ -134,7 +128,6 @@ public class AppHotelBooking extends Application {
         primaryStage.show();
     }
 
-    // 建立單張房型卡片
     private VBox createRoomCard(Room room) {
         ImageView iv = new ImageView(loadImageSafe(room.getBedroomImg()));
         iv.setFitWidth(310);
@@ -173,7 +166,6 @@ public class AppHotelBooking extends Application {
         return card;
     }
 
-    // 建立右側購物車/訂房明細區
     private VBox createCartPanel(Stage owner) {
         Label cartTitle = new Label("我的訂房清單");
         cartTitle.getStyleClass().add("section-title");
@@ -200,7 +192,7 @@ public class AppHotelBooking extends Application {
 
         TableColumn<BookingItem, String> subCol = new TableColumn<>("小計");
         subCol.setCellValueFactory(data -> new SimpleStringProperty(
-                "$" + String.format("%,d", data.getValue().getUnitPrice() * data.getValue().getQuantity() * nightsSpinner.getValue())
+                "$" + String.format("%,d", data.getValue().calculateSubtotal(nightsSpinner.getValue()))
         ));
         subCol.setMaxWidth(95);
 
@@ -217,7 +209,6 @@ public class AppHotelBooking extends Application {
             }
         });
 
-        // 加購與折扣
         breakfastCheck = new CheckBox("加購自助早餐 (+$300 / 間 / 晚)");
         memberCheck = new CheckBox("會員折扣 (9 折)");
         breakfastCheck.setOnAction(e -> updateTotals());
@@ -271,17 +262,15 @@ public class AppHotelBooking extends Application {
         int totalRooms = 0;
 
         for (BookingItem item : cartItems) {
-            roomTotal += item.getUnitPrice() * item.getQuantity() * nights;
+            roomTotal += item.calculateSubtotal(nights);
             totalRooms += item.getQuantity();
         }
 
-        // 加購自助早餐 (+$300 / 間 / 晚)
         int breakfastFee = (breakfastCheck != null && breakfastCheck.isSelected())
                 ? totalRooms * nights * 300 : 0;
 
         double grandTotal = roomTotal + breakfastFee;
 
-        // 會員折扣 (9 折)
         if (memberCheck != null && memberCheck.isSelected()) {
             grandTotal *= 0.9;
         }
@@ -291,7 +280,6 @@ public class AppHotelBooking extends Application {
         }
     }
 
-    // 多角度實景預覽視窗（精品飯店風格 + 滾輪支援）
     private void showRoomDetailDialog(Room room) {
         Stage dialog = new Stage();
         dialog.initModality(Modality.APPLICATION_MODAL);
@@ -376,7 +364,6 @@ public class AppHotelBooking extends Application {
         dialog.showAndWait();
     }
 
-    // 模擬結帳視窗（卡號自動 4 碼一格 + 有效期限 MM/YY + CVV 檢查 + 同視窗顯示訂房成功）
     private void showCheckoutDialog(Stage owner) {
         if (cartItems.isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "提醒", "請先選擇至少一間房型再進行結帳！");
@@ -388,7 +375,6 @@ public class AppHotelBooking extends Application {
         dialog.initModality(Modality.APPLICATION_MODAL);
         dialog.setTitle("線上刷卡結帳");
 
-        // 1. 信用卡號：自動每 4 碼空一格
         TextField cardField = new TextField();
         cardField.setPromptText("0000 0000 0000 0000");
         cardField.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -409,7 +395,6 @@ public class AppHotelBooking extends Application {
             }
         });
 
-        // 2. 有效期限：自動格式化為 MM/YY
         TextField expiryField = new TextField();
         expiryField.setPromptText("MM/YY");
         expiryField.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -426,7 +411,6 @@ public class AppHotelBooking extends Application {
             }
         });
 
-        // 3. 安全碼：限制最多 3 碼數字
         TextField cvvField = new TextField();
         cvvField.setPromptText("3 碼安全碼");
         cvvField.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -440,7 +424,6 @@ public class AppHotelBooking extends Application {
             }
         });
 
-        // 將「有效期限」與「安全碼」並排
         VBox expiryBox = new VBox(4, new Label("有效期限 (MM/YY)："), expiryField);
         VBox cvvBox = new VBox(4, new Label("安全碼 (CVV)："), cvvField);
         HBox.setHgrow(expiryBox, Priority.ALWAYS);
@@ -478,13 +461,11 @@ public class AppHotelBooking extends Application {
                     + "\n入住晚數：" + nightsSpinner.getValue() + " 晚"
                     + "\n實付金額：" + totalLabel.getText();
 
-            // 先清空購物車與重置選項
             cartItems.clear();
             breakfastCheck.setSelected(false);
             memberCheck.setSelected(false);
             updateTotals();
 
-            // 直接在同一個視窗切換成「訂房成功」畫面（100% 不會白畫面）
             Label okTitle = new Label("✅ 訂房成功");
             okTitle.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F172A;");
 
@@ -571,56 +552,7 @@ public class AppHotelBooking extends Application {
         alertStage.showAndWait();
     }
 
-    // 房型資料類別
-    public static class Room {
-        private final String name, style, desc;
-        private final int price;
-        private final String bedroomImg, bathroomImg, viewImg, detailImg;
-
-        public Room(String name, String style, int price, String desc,
-                    String bedroomImg, String bathroomImg, String viewImg, String detailImg) {
-            this.name = name;
-            this.style = style;
-            this.price = price;
-            this.desc = desc;
-            this.bedroomImg = bedroomImg;
-            this.bathroomImg = bathroomImg;
-            this.viewImg = viewImg;
-            this.detailImg = detailImg;
-        }
-
-        public String getName() { return name; }
-        public String getStyle() { return style; }
-        public int getPrice() { return price; }
-        public String getDesc() { return desc; }
-        public String getBedroomImg() { return bedroomImg; }
-        public String getBathroomImg() { return bathroomImg; }
-        public String getViewImg() { return viewImg; }
-        public String getDetailImg() { return detailImg; }
-    }
-
-    // 訂房清單項目類別
-    public static class BookingItem {
-        private final SimpleStringProperty roomName;
-        private final SimpleIntegerProperty unitPrice;
-        private final SimpleIntegerProperty quantity;
-
-        public BookingItem(String roomName, int unitPrice, int quantity) {
-            this.roomName = new SimpleStringProperty(roomName);
-            this.unitPrice = new SimpleIntegerProperty(unitPrice);
-            this.quantity = new SimpleIntegerProperty(quantity);
-        }
-
-        public String getRoomName() { return roomName.get(); }
-        public SimpleStringProperty roomNameProperty() { return roomName; }
-        public int getUnitPrice() { return unitPrice.get(); }
-        public int getQuantity() { return quantity.get(); }
-        public SimpleIntegerProperty quantityProperty() { return quantity; }
-        public void setQuantity(int quantity) { this.quantity.set(quantity); }
-    }
-
     public static void main(String[] args) {
-        // 避免 macOS 硬體加速造成彈出視窗白畫面
         System.setProperty("prism.order", "sw");
         launch(args);
     }
